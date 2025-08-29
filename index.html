@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شركة إيجو للخدمات الطلابية</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Tajawal', sans-serif; background: linear-gradient(135deg, #0e2a5a, #a3c9e6); min-height: 100vh; color: #fff; overflow-x: hidden; }
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+    /* أنيميشن عام */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    /* الرأسية (Header) */
+    .header { text-align: center; padding: 20px; background: rgba(0, 0, 0, 0.2); position: fixed; width: 100%; z-index: 1000; }
+    .logo { width: 60px; height: 60px; border-radius: 80%; animation: float 3s infinite ease-in-out; }
+    .company-name { font-size: 24px; font-weight: 700; margin-top: 10px; color: #a3c9e6; text-transform: uppercase; animation: fadeInUp 1s ease-out; }
+
+    /* الصفحات العامة */
+    .section { display: none; min-height: 100vh; padding: 80px 20px 20px; text-align: center; }
+    .section.active { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+    /* الصفحة الرئيسية */
+    .home { }
+    .home h1 { font-size: 40px; margin-bottom: 20px; color: #a3c9e6; animation: fadeInUp 1.5s ease-out; }
+    .home p { font-size: 20px; color: #d3e0f0; max-width: 700px; margin-bottom: 30px; animation: fadeInUp 2s ease-out; }
+
+    /* صفحة التفاصيل */
+    .details { }
+    .details h2 { font-size: 38px; margin-bottom: 25px; color: #a3c9e6; animation: fadeInUp 1s ease-out; }
+    .details p { font-size: 22px; color: #d3e0f0; max-width: 900px; margin: 0 auto 25px; line-height: 2; animation: fadeInUp 1.5s ease-out; }
+    .details ul { list-style: none; padding: 0 20px; display: flex; flex-wrap: wrap; justify-content: center; }
+    .details ul li { margin: 20px; font-size: 22px; padding: 15px 25px; background: rgba(14, 42, 90, 0.7); border-radius: 15px; animation: pulse 3s infinite; }
+    .details .countries { font-weight: bold; color: #0e2a5a; background: rgba(163, 201, 230, 0.3); padding: 10px 20px; border-radius: 10px; }
+    .details .specialties { font-weight: bold; color: #a3c9e6; background: rgba(14, 42, 90, 0.3); padding: 10px 20px; border-radius: 10px; }
+
+    /* صفحة الاتصال */
+    .contact { }
+    .contact h2 { font-size: 38px; margin-bottom: 25px; color: #a3c9e6; animation: fadeInUp 1s ease-out; }
+    .contact p { font-size: 24px; color: #d3e0f0; margin: 20px 0; animation: fadeInUp 1.5s ease-out; }
+    .contact .phone { font-weight: 600; color: #0e2a5a; background: rgba(163, 201, 230, 0.3); padding: 10px 20px; border-radius: 10px; }
+    .contact .whatsapp { font-weight: 600; color: #25d366; background: rgba(37, 211, 102, 0.2); padding: 10px 20px; border-radius: 10px; }
+
+    /* الأزرار */
+    .btn { padding: 15px 30px; font-size: 18px; border: none; border-radius: 30px; cursor: pointer; margin: 10px; transition: transform 0.3s ease, background 0.3s ease; }
+    .btn-details { background: #a3c9e6; color: #0e2a5a; }
+    .btn-details:hover { transform: scale(1.1); background: #8db8d6; }
+    .btn-contact { background: #0e2a5a; color: #fff; }
+    .btn-contact:hover { transform: scale(1.1); background: #0c2248; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="ego2.jpg" alt="شعار شركة إيجو" class="logo">
+    <div class="company-name">شركة إيجو للخدمات الطلابية</div>
+  </div>
+
+  <!-- الصفحة الرئيسية -->
+  <div class="section home active" id="home">
+    <h1>حقق حلمك وادرس بالخارج</h1>
+    <p>نقدم لك الدعم الكامل للدراسة في الخارج بتخصصاتك المفضلة، خطوة بخطوة حتى النجاح.</p>
+    <button class="btn btn-details" onclick="showSection('details')">عرض التفاصيل</button>
+    <button class="btn btn-contact" onclick="showSection('contact')">رقم الاتصال</button>
+  </div>
+
+  <!-- صفحة التفاصيل -->
+  <div class="section details" id="details">
+    <h2>خدماتنا الكاملة</h2>
+    <p>مع شركة إيجو، تحقق حلمك الدراسي بسهولة:</p>
+    <ul>
+      <li>استخراج قبول مجاني.</li>
+      <li>استخراج التأشيرة بكفاءة عالية.</li>
+      <li>استقبال في المطار وتسهيل الوصول.</li>
+      <li>توفير سكن مناسب للطلاب.</li>
+    </ul>
+    <p>التخصصات المتاحة: <span class="specialties">طب بشري، طب أسنان، علاج طبيعي، صيدلة، هندسة</span>.</p>
+    <p>البلدان المتاحة: <span class="countries">تركيا، جورجيا، قيرغيزستان، الأردن، ليبيا</span>.</p>
+    <p>نكون معك خطوة بخطوة حتى نهاية رحلتك التعليمية!</p>
+    <button class="btn btn-details" onclick="showSection('home')">العودة</button>
+  </div>
+
+  <!-- صفحة الاتصال -->
+  <div class="section contact" id="contact">
+    <h2>تواصل معنا الآن</h2>
+    <p class="phone">للمكالمات: 01090363172</p>
+    <p class="whatsapp">واتساب: 0024111110736</p>
+    <button class="btn btn-contact" onclick="showSection('home')">العودة</button>
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      const section = document.getElementById(sectionId);
+      section.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      section.querySelectorAll('*').forEach(el => el.style.animation = 'none');
+      setTimeout(() => section.querySelectorAll('*').forEach(el => el.style.animation = ''), 10);
+    }
+  </script>
+</body>
+</html>
